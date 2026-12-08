@@ -14,7 +14,11 @@ _EXCLUDE: list[re.Pattern[str]] = [
     re.compile(r"(?<!\d)\d{1,2}:\d{2}(?::\d{2})?(?!\d)"),       # HH:MM or HH:MM:SS
     re.compile(r"(?<!\d)\d{4}[-/年]\d{1,2}[-/月]\d{1,2}[日号]?"),# YYYY-MM-DD (CN/ISO)
     re.compile(r"(?<!\d)\d{1,2}[-/]\d{1,2}[-/]\d{2,4}(?!\d)"),  # DD/MM/YYYY
-    re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)"),                  # 4-digit year 1900–2099
+    re.compile(r"(?<!\d)(?:19|20)\d{2}(?=\s*年)"),                # year followed by 年 (2024年, 2024 年)
+    re.compile(r"(?<=年)\s*\d{1,2}(?=\s*月)"),                    # month in 年..月 (2024年1月)
+    re.compile(r"(?<=月)\s*\d{1,2}(?=\s*[日号])"),                # day in 月..日 (1月1日)
+    re.compile(r"(?<!\d)\d{1,2}\s*月\s*\d{1,2}\s*[日号]"),        # M月D日
+    re.compile(r"(?<!\d)(?:19|20)\d{2}[-/.]\d{1,2}(?!\d)"),       # YYYY-MM / YYYY/MM / YYYY.MM (date-like)
     re.compile(r"(?<!\d)\d{11,}(?!\d)"),                         # long IDs / order numbers
     re.compile(r"\d+(?:\.\d+)?%"),                               # percentages
     re.compile(r"(?<!\d)\d{3,4}-\d{4}(?!\d)"),                   # phone xxx-xxxx
